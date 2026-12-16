@@ -3,35 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sophia Esser | Graphics & Simulation</title>
-  <style>
-    body {
-      max-width: 800px;
-      margin: 3rem auto;
-      padding: 0 1rem;
-      font-family: system-ui, sans-serif;
-      line-height: 1.6;
-      color: #202428;
-    }
-
-    video {
-      display: block;
-      width: 100%;
-      border-radius: 8px;
-    }
-  </style>
+  <title>Sophia Esser · Graphics and simulation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="navigation.js" defer></script>
 </head>
 <body>
+<div class="layout">
+  <header>
+    <h1><img class="signature" src="media/signature.png" alt="Sophia Esser"></h1>
+    <p class="subtitle">Computational science · Graphics &amp; simulation</p>
+  </header>
+  <aside>
+    <nav aria-label="Portfolio index">
+      <h2>On this page</h2>
+      <a href="#about" aria-current="location">About me</a>
+      <a href="#quantum">Quantum transport</a>
+      <a href="#gpu">GPU convection</a>
+      <a href="#graphics">Computer graphics</a>
+    </nav>
+    <a class="external" href="https://github.com/cookiemonster0016">GitHub ↗</a>
+  </aside>
   <main>
-    <h1>Sophia Esser</h1>
-    <p>Graphics, simulation, and numerical methods · ETH Zürich</p>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I studied computational science and engineering at ETH Zürich, focusing on atmospheric physics during my bachelor’s and biology during my master’s. I enjoy building simulations and making images in Blender. Away from my computer, I play roller derby and coach our B-team.</p>
+    </section>
 
-    <h2>Physics-coupled neural stylization of smoke</h2>
-    <video src="smoke.mp4" autoplay muted loop playsinline controls></video>
-    <p>
-      For my semester thesis, I integrated neural style-transfer losses
-      into a differentiable smoke solver to generate stylized fluid motion.
-    </p>
+    <section class="project" id="quantum">
+      <div>
+        <p class="category">Master’s thesis</p>
+        <h2>Quantum transport in nanodevices</h2>
+        <p>
+          For my master’s thesis at Empa and ETH Zürich, I studied how a gate voltage
+          affects electron transport through a nanoscale device. Under the supervision
+          of Prof. Dr. Daniele Passerone, I implemented a self-consistent treatment of
+          the gate in GPAW’s density functional theory (DFT) calculations with my own custom Poisson solver. 
+          This allowed the electron density to respond to the gate potential during the calculation.
+        </p>
+
+        <p>
+          Including the gate self-consistently revealed features in the transport
+          calculations that the previous approximation missed. The figure below shows
+          the main result: how electron transport through a pentadienyl molecule in
+          a gold junction varies with gate and bias voltage.
+        </p>
+        <p>As a research assistant, I’m currently continuing this work, preparing the results for publication. </p>
+        <!-- Add the thesis repository or publication link here when available. -->
+        <a class="project-link" href="https://example.com/">View project ↗</a>
+      </div>
+      <figure><img src="media/quantum.png" alt="Coulomb-diamond plot with bright ridges surrounding dark diamond-shaped regions."></figure>
+    </section>
+
+    <section class="project reverse" id="gpu">
+      <div>
+        <p class="category">Parallel computing</p>
+        <h2>GPU convection</h2>
+        <p>In the course solving PDE's on GPUs in parallel lead by Prof.Dr. Ivan Utkin, I used Julia to simulate convection in a porous medium. The project explored how to solve partial differential equations in parallel on GPUs and visualize how the temperature field evolves.</p>
+        <a class="project-link" href="https://example.com/">View project ↗</a> <!--check the name of the prof!!!-->
+      </div>
+      <figure>
+        <!-- Put your exported MP4 in media/ using this filename. -->
+        <video src="media/gpu-convection.mp4" poster="media/convection.png" controls muted loop playsinline preload="metadata" aria-label="Porous convection simulation"></video>
+        <img id="gpu-still" hidden src="media/convection.png" alt="Three-dimensional temperature field in the porous convection simulation.">
+      </figure>
+    </section>
+
+    <section class="project" id="graphics">
+      <div>
+        <p class="category">Rendering competition</p>
+        <h2>Computer graphics</h2>
+        <p>I participated in the yearly rendering competition and modeled this forest scene. I implemented iridescence, HDRI lighting, depth of field, and the Disney BSDF to render the bubbles and their surroundings.</p>
+        <a class="project-link" href="https://example.com/">View project ↗</a>
+      </div>
+      <figure><img src="media/render.png" alt="Forest scene with iridescent bubbles floating among the trees."></figure>
+    </section>
   </main>
+</div>
 </body>
 </html>
