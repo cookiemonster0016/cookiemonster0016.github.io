@@ -1,0 +1,77 @@
+
+/*image above still placeholder*/
+.portfolio-cover {
+  display: block;
+  width: 100%;
+  height: clamp(145px, 16vw, 245px);
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/*About me section*/
+#about {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  max-width: none;
+}
+.about-portrait {
+  width: clamp(80px, 12vw, 112px);
+  border-radius: 14px;
+}
+#about p { max-width: 65ch; }
+.projects-heading {
+  border-top: 1px solid #cbc8c2;
+  margin-top: 3rem;
+  padding-top: 1.4rem;
+}
+
+/*Section about master thesis*/
+#quantum {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 2rem;
+}
+.thesis-links {
+  display: flex;
+  gap: 2rem 8rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.thesis-links .project-link { margin: 0; }
+.link-icon {
+  width: 1.35em;
+  height: 1.35em;
+  object-fit: contain;
+  vertical-align: -.3em;
+  margin-right: .25em;
+}
+.thesis-plots {
+  container-type: inline-size;
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  overflow-x: auto;
+}
+.thesis-plots figure { flex: none; margin: 0; padding: 6px; }
+.thesis-plots a { display: block; }
+.thesis-plots img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: clamp(280px, 20.25cqw, 750px);
+}
+@media (max-width: 600px) {
+  #about { align-items: start; }
+  .thesis-plots figure { padding: 4px; border-width: 2px; border-radius: 10px; }
+}
+
+/* Graphics and rendering competition */
+#graphics figure {
+  padding: 0;
+  overflow: hidden;
+}
+
+#graphics figure img {
+  border-radius: 0;
+}
