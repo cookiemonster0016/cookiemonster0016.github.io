@@ -49,7 +49,7 @@
 .thesis-plots {
   container-type: inline-size;
   display: flex;
-  gap: 12px;
+  gap: 10px;
   align-items: start;
   overflow-x: auto;
 }
@@ -59,11 +59,20 @@
   display: block;
   width: auto;
   max-width: none;
-  height: clamp(280px, 20.25cqw, 750px);
+  height: clamp(265px, 20.25cqw, 750px);
 }
 @media (max-width: 600px) {
   #about { align-items: start; }
   .thesis-plots figure { padding: 4px; border-width: 2px; border-radius: 10px; }
+}
+/* PDEs on GPUs*/
+@media (min-width: 951px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+  aside nav a {
+    white-space: nowrap;
+  }
 }
 
 /* Graphics and rendering competition */
@@ -74,4 +83,106 @@
 
 #graphics figure img {
   border-radius: 0;
+}
+
+/* NST Project*/
+
+#NST .smoke-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+  margin-top: 1.2rem;
+}
+#NST button {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 9px;
+  color: inherit;
+  font: inherit;
+  padding: 4px;
+  cursor: pointer;
+}
+#NST button[aria-pressed="true"] { border-color: #ff8000; }
+#NST button img {
+  display: block;
+  width: 68px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin: 0 auto 3px;
+}
+#NST figure {
+  width: min(100%, 360px);
+  justify-self: center;
+  padding: 0;
+  overflow: hidden;
+}
+#NST video { border-radius: 0; }
+
+#NST .smoke-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#NST .smoke-choices button {
+  min-width: 0;
+  padding: 3px;
+}
+
+#NST .smoke-choices img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  #NST .smoke-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+/* Give the text and video the full project width. */
+#NST {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+#NST p {
+  max-width: none;
+}
+
+/* Keep all thumbnails in one row, including on mobile. */
+#NST .smoke-choices {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px;
+}
+
+#NST .smoke-choices button {
+  flex: 0 0 clamp(80px, 12vw, 140px);
+}
+
+#NST .smoke-choices img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+}
+
+/* Center the square video below the thumbnails. */
+#NST #smoke-result {
+  width: min(100%, 360px);
+  justify-self: center;
+}
+
+#NST #smoke-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
 }

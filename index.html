@@ -31,11 +31,12 @@
       <img class="about-portrait" src="media/Bewerbungsphoto.png" alt="Sophia Esser">
       <div>
         <h2>About me</h2>
+        <!-- todo make longer text -> also maybe rollerderby picture -->
       <p>I studied computational science and engineering at ETH Zürich, focusing on atmospheric physics during my bachelor’s and biology during my master’s. I enjoy building simulations and making images in Blender. Away from my computer, I play roller derby and coach our B-team.</p>
       </div>
     </section>
 
-    <h2 class="projects-heading">Selected projects</h2>
+    <h2 class="projects-heading">Academic and personal projects</h2>
     <section class="project" id="quantum">
       <div>
         <p class="category">Master’s thesis</p>
@@ -59,13 +60,20 @@
       <div>
         <p class="category">Parallel computing</p>
         <h2>GPU convection</h2>
+        <!-- todo: check name of professor!-->
         <p>In the ETH Zürich course <em>Solving Partial Differential Equations in Parallel on GPUs</em>, co-taught by Ivan Utkin, I used Julia to simulate convection in a porous medium. The project explored how to solve partial differential equations in parallel on GPUs and visualize how the temperature field evolves.</p>
         <a class="project-link" href="https://example.com/">View project ↗</a>
       </div>
       <figure>
-        <!-- Put your exported MP4 in media/ using this filename. -->
-        <video src="media/poreus-convection.mp4" poster="media/convection.png" controls muted loop playsinline preload="metadata" aria-label="Porous convection simulation"></video>
-        <img id="gpu-still" hidden src="media/convection.png" alt="Three-dimensional temperature field in the porous convection simulation.">
+        <video
+                src="media/poreus_convection.mp4"
+                autoplay
+                muted
+                loop
+                playsinline
+                controls
+                aria-label="Porous convection simulation">
+        </video>
       </figure>
     </section>
 
@@ -78,17 +86,42 @@
       </div>
       <figure><img src="media/render.png" alt="Forest scene with iridescent bubbles floating among the trees."></figure>
     </section>
-    <section class="project reverse" id="NST">
+    <section class="project" id="NST">
       <div>
         <p class="category">Semester project</p>
         <h2>Neural style transfer</h2>
+        <!-- todo: change the text here it is to short-->
         <p>For my semester project, I integrated neural style-transfer losses into a differentiable smoke solver to generate stylized fluid motion.</p>
-        <!-- Replace the temporary thesis and convection files with the semester report and smoke clip. -->
-        <a class="project-link" href="documents/masters-thesis.pdf">Read thesis (PDF) ↗</a>
       </div>
-      <figure>
-        <video src="media/gpu-convection.mp4" poster="media/convection.png" controls muted loop playsinline preload="metadata" aria-label="Temporary convection clip"></video>
-        <img id="NST_smoke" hidden src="media/convection.png" alt="Temporary convection still">
+      <!-- TODO Replace the temporary PDF with the semester report when available. -->
+      <a class="project-link" href="documents/masters-thesis.pdf"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read thesis↗</a>
+        <div class="smoke-choices" role="group" aria-label="Choose a smoke style">
+          <!-- For another style, copy a button and update its video, thumbnail, and label. -->
+          <button type="button" data-video="media/smoke/starry.mp4" aria-label="Play Starry smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+            <img src="media/smoke/starry.png" alt="">
+          </button>
+          <button type="button" data-video="media/smoke/darkmatter.mp4" aria-label="Play Darkmatter smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+            <img src="media/smoke/darkmatter.png" alt="">
+          </button>
+          <button type="button" data-video="media/smoke/vulcano.mp4" aria-label="Play Vulcano smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+            <img src="media/smoke/vulcano.png" alt="">
+          </button>
+          <button type="button" data-video="media/smoke/fire.mp4" aria-label="Play fire smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+            <img src="media/smoke/fire.png" alt="">
+          </button>
+          <button type="button" data-video="media/smoke/blue_strokes.mp4" aria-label="Play Paint Strokes smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+            <img src="media/smoke/blue_strokes.png" alt="">
+          </button>
+          <button type="button" data-video="media/smoke/spiral.mp4" aria-pressed="false" aria-label="Play Spiral smoke simulation" aria-controls="smoke-player">
+            <img src="media/smoke/spiral.png" alt="">
+          </button>
+          <button type="button" data-video="media/smoke/hlines.mp4" aria-pressed="false" aria-label="Play Horizontal lines smoke simulation" aria-controls="smoke-player">
+            <img src="media/smoke/hlines.png" alt="">
+          </button>
+
+      </div>
+      <figure id="smoke-result" hidden>
+        <video id="smoke-player" muted loop playsinline controls></video>
       </figure>
     </section>
   </main>
