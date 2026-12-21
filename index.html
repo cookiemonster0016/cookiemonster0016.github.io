@@ -6,6 +6,13 @@
   <title>Sophia Esser · Graphics and simulation</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio-layout.css">
+  <style>
+    .thesis-plots figcaption { padding: .3rem .4rem; font-size: .85rem; }
+    #renders, main footer { margin-top: 4rem; }
+    .render-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+    /* Use full width until the recovered media is added. */
+    :is(#shells, #PBS):not(:has(figure)) > div { grid-column: 1 / -1; }
+  </style>
   <script src="navigation.js" defer></script>
 </head>
 <body>
@@ -23,6 +30,9 @@
       <a href="#gpu">GPU convection</a>
       <a href="#graphics">Computer graphics</a>
       <a href="#NST">Neural style transfer</a>
+      <a href="#shells">Elastic shell growth</a>
+      <a href="#PBS">Sand simulation</a>
+      <a href="#renders">Blender studies</a>
     </nav>
     <a class="external" href="https://github.com/cookiemonster0016">GitHub ↗</a>
   </aside>
@@ -31,28 +41,35 @@
       <img class="about-portrait" src="media/Bewerbungsphoto.png" alt="Sophia Esser">
       <div>
         <h2>About me</h2>
-        <!-- todo make longer text -> also maybe rollerderby picture -->
-      <p>I studied computational science and engineering at ETH Zürich, focusing on atmospheric physics during my bachelor’s and biology during my master’s. I enjoy building simulations and making images in Blender. Away from my computer, I play roller derby and coach our B-team.</p>
+        <!-- TODO: Choose a roller derby photo if desired. -->
+        <p>I studied computational science and engineering at ETH Zürich, focusing on atmospheric physics during my bachelor’s and biology during my master’s. My graphics work grew out of two interests: writing numerical solvers and making images in Blender. In my projects I’ve explored both, from simulating the growth of elastic shells to rendering iridescent bubbles in a forest scene. Away from my computer, I play roller derby and coach our B-team.</p>
       </div>
     </section>
 
     <h2 class="projects-heading">Academic and personal projects</h2>
     <section class="project" id="quantum">
       <div>
-        <p class="category">Master’s thesis</p>
+        <p class="category" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+          Master's thesis
+          <img
+                  src="media/Logo_Empa.svg.webp"
+                  alt="EMPA"
+                  style="margin-left: auto; height: 4rem; width: auto;"
+          >
+        </p>
         <h2>Quantum transport in nanodevices</h2>
         <p>For my master’s thesis at Empa and ETH Zürich, I studied how a gate voltage affects electron transport through a nanoscale device. Under the supervision of Prof. Dr. Daniele Passerone, I implemented a self-consistent treatment of the gate in GPAW’s density functional theory (DFT) calculations with my own custom Poisson solver. This allowed the electron density to respond to the gate potential during the calculation.</p>
         <p>Including the gate self-consistently revealed features in the transport calculations that the previous approximation missed. The figures below show how electron transport through a pentadienyl molecule in a gold junction varies with gate and bias voltage.</p>
         <p>As a research assistant, I’m currently continuing this work, preparing the results for publication.</p>
         <div class="thesis-links">
-          <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a>
-          <a class="project-link" href="documents/masters-thesis.pdf"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read thesis↗</a>
+          <!-- TODO: Restore the real GitLab project URL before enabling this link. <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a> -->
+          <a class="project-link" href="documents/masters-thesis.pdf"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read thesis ↗</a>
           <a class="project-link" href="https://sites.google.com/view/masterthesisdocumentation?usp=sharing">See documentation ↗</a>
         </div>
       </div>
       <div class="thesis-plots">
-        <figure><a href="media/Coulomb_diamonds_gate.png"><img src="media/Coulomb_diamonds_gate.png" alt="Coulomb-diamond plot with the self-consistent gate treatment"></a></figure>
-        <figure><a href="media/Coulomb_diamonds_frozen.png"><img src="media/Coulomb_diamonds_frozen.png" alt="Coulomb-diamond plot with the previous approximation"></a></figure>
+        <figure><a href="media/Coulomb_diamonds_gate.png"><img src="media/Coulomb_diamonds_gate.png" alt="Coulomb-diamond plot with the self-consistent gate treatment"></a><figcaption>Self-consistent gate · thesis result</figcaption></figure>
+        <figure><a href="media/Coulomb_diamonds_frozen.png"><img src="media/Coulomb_diamonds_frozen.png" alt="Coulomb-diamond plot with the previous approximation"></a><figcaption>Frozen approximation · previous method</figcaption></figure>
       </div>
     </section>
 
@@ -62,7 +79,7 @@
         <h2>GPU convection</h2>
         <!-- todo: check name of professor!-->
         <p>In the ETH Zürich course <em>Solving Partial Differential Equations in Parallel on GPUs</em>, co-taught by Ivan Utkin, I used Julia to simulate convection in a porous medium. The project explored how to solve partial differential equations in parallel on GPUs and visualize how the temperature field evolves.</p>
-        <a class="project-link" href="https://example.com/">View project ↗</a>
+        <!-- TODO: Restore the real GitLab project URL before enabling this link. <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a> -->
       </div>
       <figure>
         <video
@@ -82,48 +99,93 @@
         <p class="category">Rendering competition</p>
         <h2>Computer graphics</h2>
         <p>I participated in the yearly rendering competition and modeled this forest scene. I implemented iridescence, HDRI lighting, depth of field, and the Disney BSDF to render the bubbles and their surroundings.</p>
-        <a class="project-link" href="https://example.com/">View project ↗</a>
+        <!-- TODO: Restore the real GitLab project URL before enabling this link. <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a> -->
       </div>
       <figure><img src="media/render.png" alt="Forest scene with iridescent bubbles floating among the trees."></figure>
     </section>
     <section class="project" id="NST">
       <div>
-        <p class="category">Semester project</p>
+        <p class="category" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+          Semester project
+          <img
+                  src="media/Disney_Research_logo.svg.webp"
+                  alt="Disney Research"
+                  style="margin-left: auto; height: 3rem; width: auto;"
+
+          >
+        </p>
         <h2>Neural style transfer</h2>
-        <!-- todo: change the text here it is to short-->
-        <p>For my semester project, I integrated neural style-transfer losses into a differentiable smoke solver to generate stylized fluid motion.</p>
+        <p>At Disney Research Studios in Zürich, I worked with Dr. Azevedo on a question about smoke animation: how can a reference image influence the way smoke moves? I integrated neural style-transfer losses into a differentiable incompressible smoke solver. This let the reference guide the motion while the solver continued to enforce incompressibility.</p>
+        <p>Select a reference image below to see the resulting animation.</p>
       </div>
-      <!-- TODO Replace the temporary PDF with the semester report when available. -->
-      <a class="project-link" href="documents/masters-thesis.pdf"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read thesis↗</a>
-        <div class="smoke-choices" role="group" aria-label="Choose a smoke style">
-          <!-- For another style, copy a button and update its video, thumbnail, and label. -->
-          <button type="button" data-video="media/smoke/starry.mp4" aria-label="Play Starry smoke simulation" aria-pressed="false" aria-controls="smoke-player">
-            <img src="media/smoke/starry.png" alt="">
-          </button>
-          <button type="button" data-video="media/smoke/darkmatter.mp4" aria-label="Play Darkmatter smoke simulation" aria-pressed="false" aria-controls="smoke-player">
-            <img src="media/smoke/darkmatter.png" alt="">
-          </button>
-          <button type="button" data-video="media/smoke/vulcano.mp4" aria-label="Play Vulcano smoke simulation" aria-pressed="false" aria-controls="smoke-player">
-            <img src="media/smoke/vulcano.png" alt="">
-          </button>
-          <button type="button" data-video="media/smoke/fire.mp4" aria-label="Play fire smoke simulation" aria-pressed="false" aria-controls="smoke-player">
-            <img src="media/smoke/fire.png" alt="">
-          </button>
-          <button type="button" data-video="media/smoke/blue_strokes.mp4" aria-label="Play Paint Strokes smoke simulation" aria-pressed="false" aria-controls="smoke-player">
-            <img src="media/smoke/blue_strokes.png" alt="">
-          </button>
-          <button type="button" data-video="media/smoke/spiral.mp4" aria-pressed="false" aria-label="Play Spiral smoke simulation" aria-controls="smoke-player">
-            <img src="media/smoke/spiral.png" alt="">
-          </button>
-          <button type="button" data-video="media/smoke/hlines.mp4" aria-pressed="false" aria-label="Play Horizontal lines smoke simulation" aria-controls="smoke-player">
-            <img src="media/smoke/hlines.png" alt="">
-          </button>
+      <!-- TODO: Add a link to the semester report when it is available to share. -->
+      <div class="smoke-choices" role="group" aria-label="Choose a smoke style">
+        <!-- For another style, copy a button and update its video, thumbnail, and label. -->
+        <button type="button" data-video="media/smoke/starry.mp4" aria-label="Play Starry smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+          <img src="media/smoke/starry.png" alt="">
+        </button>
+        <button type="button" data-video="media/smoke/darkmatter.mp4" aria-label="Play Darkmatter smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+          <img src="media/smoke/darkmatter.png" alt="">
+        </button>
+        <button type="button" data-video="media/smoke/vulcano.mp4" aria-label="Play Vulcano smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+          <img src="media/smoke/vulcano.png" alt="">
+        </button>
+        <button type="button" data-video="media/smoke/fire.mp4" aria-label="Play fire smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+          <img src="media/smoke/fire.png" alt="">
+        </button>
+        <button type="button" data-video="media/smoke/blue_strokes.mp4" aria-label="Play Paint Strokes smoke simulation" aria-pressed="false" aria-controls="smoke-player">
+          <img src="media/smoke/blue_strokes.png" alt="">
+        </button>
+        <button type="button" data-video="media/smoke/spiral.mp4" aria-pressed="false" aria-label="Play Spiral smoke simulation" aria-controls="smoke-player">
+          <img src="media/smoke/spiral.png" alt="">
+        </button>
+        <button type="button" data-video="media/smoke/hlines.mp4" aria-pressed="false" aria-label="Play Horizontal lines smoke simulation" aria-controls="smoke-player">
+          <img src="media/smoke/hlines.png" alt="">
+        </button>
 
       </div>
       <figure id="smoke-result" hidden>
         <video id="smoke-player" muted loop playsinline controls></video>
       </figure>
     </section>
+
+
+    <section class="project reverse" id="shells">
+      <div>
+        <p class="category">Bachelor’s thesis</p>
+        <h2>Simulating growth in thin elastic shells</h2>
+        <p>I used finite elements and backpropagation to simulate how a thin elastic shell changes shape as it grows.</p>
+        <!-- TODO: Recover the results and figures from the old laptop, verify the supervisor’s name, and link the bachelor’s thesis PDF. -->
+      </div>
+      <!-- TODO: Enable this figure once the original image has been recovered.
+      <figure><img src="media/growth.png" alt="Simulated growth of an elastic shell"></figure>
+      -->
+    </section>
+
+    <section class="project reverse" id="PBS">
+      <div>
+        <p class="category">Physically based simulation in computer graphics</p>
+        <h2>Simulating sand as a fluid</h2>
+        <p>For this course project, we implemented a published sand simulation method and used it to simulate a sandcastle.
+          We represented the sand with particles using the fluid-implicit-particle (FLIP) method and also implemented frictional plasticity.</p>
+        <!-- TODO: Check the professor’s name, link the paper, and recover the video and repository from the old laptop. Add the specific result once verified. -->
+      </div>
+      <!-- TODO: Enable when the recovered video is in media/.-->
+      <figure><video src="media/sandcastle.mp4" autoplay muted loop playsinline controls aria-label="Sandcastle simulation"></video></figure>
+
+    </section>
+
+    <section id="renders">
+      <p class="category">Personal work</p>
+      <h2>Blender studies</h2>
+      <p>I started learning Blender at fourteen. Since then, I’ve used personal projects to experiment with modeling, shading, lighting, and animation.</p>
+      <div class="render-gallery">
+        <!-- TODO: Choose the renders and their order. Copy this figure for each image, set the filename and description, and remove the comment markers.
+        <figure><img src="media/render-filename.png" alt="Describe the render here" loading="lazy"></figure>
+        -->
+      </div>
+    </section>
+    <footer><p>More renders and simulations to come.</p></footer>
   </main>
 </div>
 </body>

@@ -186,3 +186,12 @@
   width: 100%;
   aspect-ratio: 1;
 }
+
+/* allow for 2 rows of thumbnails on mobile*/
+@media (max-width: 640px) {
+  #NST .smoke-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+}
