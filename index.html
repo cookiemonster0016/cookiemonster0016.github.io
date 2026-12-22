@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sophia Esser · Graphics and simulation</title>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio-layout.css">
   <style>
@@ -12,6 +14,16 @@
     .render-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
     /* Use full width until the recovered media is added. */
     :is(#shells, #PBS):not(:has(figure)) > div { grid-column: 1 / -1; }
+    #NST .smoke-choices {
+      display: grid;
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: minmax(0, 1fr);
+      overflow: visible;
+      gap: clamp(2px, 1vw, 12px);
+    }
+    #NST .smoke-choices button { min-width: 0; padding: 2px; }
+    #NST .smoke-choices img { display: block; width: 100%; }
   </style>
   <script src="navigation.js" defer></script>
 </head>
@@ -30,7 +42,9 @@
       <a href="#gpu">GPU convection</a>
       <a href="#graphics">Computer graphics</a>
       <a href="#NST">Neural style transfer</a>
+      <a href="#csp"> Event-Driven Molecular Dynamics </a>
       <a href="#shells">Elastic shell growth</a>
+      <a href="#WCM"> Weather and climate modelling</a>
       <a href="#PBS">Sand simulation</a>
       <a href="#renders">Blender studies</a>
     </nav>
@@ -41,9 +55,10 @@
       <img class="about-portrait" src="media/Bewerbungsphoto.png" alt="Sophia Esser">
       <div>
         <h2>About me</h2>
-        <!-- TODO: Choose a roller derby photo if desired. -->
-        <p>I studied computational science and engineering at ETH Zürich, focusing on atmospheric physics during my bachelor’s and biology during my master’s. My graphics work grew out of two interests: writing numerical solvers and making images in Blender. In my projects I’ve explored both, from simulating the growth of elastic shells to rendering iridescent bubbles in a forest scene. Away from my computer, I play roller derby and coach our B-team.</p>
+        <!-- TODO: Choose a roller derby photo if desired. I dont have a good one :( -->
+        <p>I studied computational science and engineering at ETH Zürich, focusing on atmospheric physics during my bachelor’s and biology during my master’s. My graphics work grew out of two interests: writing numerical solvers and making images in Blender. Away from my computer, I go bouldering regularly, play roller derby at Zürich City Roller Derby AllstarZ team and coach our B-team called the BruiseZ.</p>
       </div>
+      <!-- todo write better text!!!!!-->
     </section>
 
     <h2 class="projects-heading">Academic and personal projects</h2>
@@ -51,11 +66,8 @@
       <div>
         <p class="category" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
           Master's thesis
-          <img
-                  src="media/Logo_Empa.svg.webp"
-                  alt="EMPA"
-                  style="margin-left: auto; height: 4rem; width: auto;"
-          >
+          <img src="media/Logo_Empa.svg.webp"
+               alt="Empa">
         </p>
         <h2>Quantum transport in nanodevices</h2>
         <p>For my master’s thesis at Empa and ETH Zürich, I studied how a gate voltage affects electron transport through a nanoscale device. Under the supervision of Prof. Dr. Daniele Passerone, I implemented a self-consistent treatment of the gate in GPAW’s density functional theory (DFT) calculations with my own custom Poisson solver. This allowed the electron density to respond to the gate potential during the calculation.</p>
@@ -64,7 +76,8 @@
         <div class="thesis-links">
           <!-- TODO: Restore the real GitLab project URL before enabling this link. <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a> -->
           <a class="project-link" href="documents/masters-thesis.pdf"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read thesis ↗</a>
-          <a class="project-link" href="https://sites.google.com/view/masterthesisdocumentation?usp=sharing">See documentation ↗</a>
+          <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View repository ↗</a>
+          <a class="project-link" href="https://sites.google.com/view/masterthesisdocumentation?usp=sharing"> See documentation ↗</a>
         </div>
       </div>
       <div class="thesis-plots">
@@ -80,6 +93,8 @@
         <!-- todo: check name of professor!-->
         <p>In the ETH Zürich course <em>Solving Partial Differential Equations in Parallel on GPUs</em>, co-taught by Ivan Utkin, I used Julia to simulate convection in a porous medium. The project explored how to solve partial differential equations in parallel on GPUs and visualize how the temperature field evolves.</p>
         <!-- TODO: Restore the real GitLab project URL before enabling this link. <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a> -->
+        <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View repository ↗</a>
+
       </div>
       <figure>
         <video
@@ -100,21 +115,20 @@
         <h2>Computer graphics</h2>
         <p>I participated in the yearly rendering competition and modeled this forest scene. I implemented iridescence, HDRI lighting, depth of field, and the Disney BSDF to render the bubbles and their surroundings.</p>
         <!-- TODO: Restore the real GitLab project URL before enabling this link. <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View GitLab repository ↗</a> -->
+        <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View repository ↗</a>
+
       </div>
       <figure><img src="media/render.png" alt="Forest scene with iridescent bubbles floating among the trees."></figure>
     </section>
+
+
     <section class="project" id="NST">
       <div>
-        <p class="category" style="display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;">
+        <p class="category">
           Semester project
-          <img
-                  src="media/Disney_Research_logo.svg.webp"
-                  alt="Disney Research"
-                  style="margin-left: auto; height: 3rem; width: auto;"
-
-          >
+          <img src="media/Disney_Research_logo.svg.webp" alt="Disney Research">
         </p>
-        <h2>Neural style transfer</h2>
+        <h2>Neural Style Transfer</h2>
         <p>At Disney Research Studios in Zürich, I worked with Dr. Azevedo on a question about smoke animation: how can a reference image influence the way smoke moves? I integrated neural style-transfer losses into a differentiable incompressible smoke solver. This let the reference guide the motion while the solver continued to enforce incompressibility.</p>
         <p>Select a reference image below to see the resulting animation.</p>
       </div>
@@ -150,30 +164,75 @@
     </section>
 
 
-    <section class="project reverse" id="shells">
+
+    <section class="project reverse" id="csp">
+      <div>
+        <p class="category">Computational statistical physics</p>
+        <h2>Event-Driven Molecular Dynamics</h2><!--todo find better title-->
+        <p>To speed up md we used event driven molecular dynamics to create... and I implemented this funnel. </p>
+        <!-- todo write better about this topic-->
+        <div class="project-links">
+          <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View repository ↗</a>
+          <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read report ↗</a>
+        </div>
+
+      </div>
+      <figure><video src="media/funnel_%20running.mp4" autoplay muted loop playsinline controls aria-label="Funnel simulated with edmd"></video></figure>
+
+    </section>
+
+
+    <section class="project" id="shells">
       <div>
         <p class="category">Bachelor’s thesis</p>
         <h2>Simulating growth in thin elastic shells</h2>
         <p>I used finite elements and backpropagation to simulate how a thin elastic shell changes shape as it grows.</p>
-        <!-- TODO: Recover the results and figures from the old laptop, verify the supervisor’s name, and link the bachelor’s thesis PDF. -->
+        <div class="project-links">
+          <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View repository ↗</a>
+          <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/pdf-icon.png" alt=""> Read report ↗</a>
+        </div>
+
       </div>
-      <!-- TODO: Enable this figure once the original image has been recovered.
+      <!-- TODO: find a video instead of only the picture -->
       <figure><img src="media/growth.png" alt="Simulated growth of an elastic shell"></figure>
-      -->
+
     </section>
 
-    <section class="project reverse" id="PBS">
+    <section class="project reverse" id="WCM">
+      <div>
+        <p class="category">Weather and climate modelling</p>
+        <h2>An Isentropic Simulation of the Atmosphere</h2>
+        <p>In this project I implemented the cfl condition and did some experiments in a weather simulation in python. It happened in the course of prof ... </p>
+        <!--todo find out what this project was about and who teached it-->
+        <div class="project-links">
+          <a class="project-link" href="https://example.com/">
+            <img class="link-icon" src="media/gitlab-icon.png" alt="">
+            View repository ↗
+          </a>
+
+          <a class="project-link" href="https://example.com/">
+            <img class="link-icon" src="media/pdf-icon.png" alt="">
+            Read report ↗
+          </a>
+        </div>
+      </div>
+      <figure> <img src="media/wcm.png" alt="Simulated "></figure>
+
+    </section>
+
+    <section class="project" id="PBS">
       <div>
         <p class="category">Physically based simulation in computer graphics</p>
         <h2>Simulating sand as a fluid</h2>
-        <p>For this course project, we implemented a published sand simulation method and used it to simulate a sandcastle.
-          We represented the sand with particles using the fluid-implicit-particle (FLIP) method and also implemented frictional plasticity.</p>
-        <!-- TODO: Check the professor’s name, link the paper, and recover the video and repository from the old laptop. Add the specific result once verified. -->
+        <p>For this course project, we implemented frictional plasticity as described in this paper and used it to simulate a sandcastle.
+          We represented the sand with particles using the fluid-implicit-particle (FLIP) method additionally hashing was used to be able to simulate "many todo how many?" particles.</p>
+        <!-- TODO: Check the professor’s name, link the paper. Add the numbers of particles once verified. -->
+        <a class="project-link" href="https://example.com/"><img class="link-icon" src="media/gitlab-icon.png" alt=""> View repository ↗</a>
       </div>
-      <!-- TODO: Enable when the recovered video is in media/.-->
       <figure><video src="media/sandcastle.mp4" autoplay muted loop playsinline controls aria-label="Sandcastle simulation"></video></figure>
 
     </section>
+
 
     <section id="renders">
       <p class="category">Personal work</p>
@@ -185,8 +244,46 @@
         -->
       </div>
     </section>
+
+    <section class="project reverse" id="maturarbeit">
+      <div>
+        <p class="category">Swiss high school graduation project</p>
+        <h2>Teaching Blender to Students with a Jojo playing robot hand</h2><!--todo find better title-->
+        <p>I graduated high school at Kantonsschuhle stadelhofen in Zürich.
+          As a graduation project I teached some co-students the basics of a Blender workflow with the example of a robot hand playing Jojo.
+          I build and held a four-day course for 3 students interviewed other Blender teachers and wrote my findings down in this document.</p>
+        <!--todo find my maturarbeit and the video-->
+          <a class="project-link" href="https://example.com/">
+            <!-- I have a 3d animated image of the entrence of my highscool, (where it is written kantonsschule stadelhofen) i would like to inclide it somehow in this section, but I don't know how and where it would look good-->
+            <img class="link-icon" src="media/pdf-icon.png" alt="">
+            Read report ↗
+          </a>
+      </div>
+      <figure><video src="media/jojo.mp4" alt="jojo "></video></figure>
+
+    </section>
+
+    <!--todo make this end of the website much nicer-->
     <footer><p>More renders and simulations to come.</p></footer>
   </main>
 </div>
+<script>
+  document.querySelector("#NST .smoke-choices").addEventListener("click", event => {
+    const button = event.target.closest("button[data-video]");
+    if (!button) return;
+    const player = document.getElementById("smoke-player");
+    const result = document.getElementById("smoke-result");
+    const needsPlayback = result.hidden || player.src !== new URL(button.dataset.video, document.baseURI).href;
+    result.hidden = false;
+    if (needsPlayback) {
+      player.src = button.dataset.video;
+      player.play().catch(() => { /* Native playback controls are available. */ });
+    }
+    player.setAttribute("aria-label", button.getAttribute("aria-label"));
+    for (const choice of event.currentTarget.querySelectorAll("button[data-video]")) {
+      choice.setAttribute("aria-pressed", String(choice === button));
+    }
+  });
+</script>
 </body>
 </html>

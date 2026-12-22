@@ -1,19 +1,67 @@
+const links = Array.from(document.querySelectorAll("aside nav a[href^='#']"));
 
-const links = Array.from(document.querySelectorAll("nav a"));
-function updateIndex() {
-  let active = links[0];
+function markActive(activeLink) {
   for (const link of links) {
-    if (document.querySelector(link.hash).getBoundingClientRect().top <= window.innerHeight * 0.35) active = link;
-  }
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) active = links[links.length - 1];
-  for (const link of links) {
-    if (link === active) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+    if (link === activeLink) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
   }
 }
-window.addEventListener("scroll", updateIndex, { passive: true });
-window.addEventListener("resize", updateIndex);
-updateIndex();
+
+function updateIndex() {
+  let active = links[0];
+
+  for (const link of links) {
+    const section = document.getElementById(link.hash.slice(1));
+    if (!section) continue;
+
+    const top = section.getBoundingClientRect().top;
+    const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
+
+    if (top <= margin + 2) active = link;
+  }
+
+  markActive(active);
+}
+
+// Keep the clicked link highlighted until the visitor scrolls manually.
+let clickedLink = links.find(link => link.hash === window.location.hash);
+
+for (const link of links) {
+  link.addEventListener("click", () => {
+    clickedLink = link;
+    markActive(link);
+  });
+}
+
+function resumeScrollTracking() {
+  clickedLink = null;
+}
+
+window.addEventListener("wheel", resumeScrollTracking, { passive: true });
+window.addEventListener("touchmove", resumeScrollTracking, { passive: true });
+window.addEventListener("pointerdown", resumeScrollTracking);
+window.addEventListener("keydown", event => {
+  if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "]
+      .includes(event.key)) {
+    resumeScrollTracking();
+  }
+});
+
+window.addEventListener("scroll", () => {
+  if (!clickedLink) updateIndex();
+}, { passive: true });
+
+window.addEventListener("hashchange", () => {
+  clickedLink = links.find(link => link.hash === window.location.hash);
+  if (clickedLink) markActive(clickedLink);
+  else updateIndex();
+});
+
+if (clickedLink) markActive(clickedLink);
+else updateIndex();
 
 const smokePlayer = document.querySelector("#smoke-player");
 const smokeResult = document.querySelector("#smoke-result");

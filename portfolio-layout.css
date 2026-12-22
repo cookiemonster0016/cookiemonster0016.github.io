@@ -20,25 +20,54 @@
   width: clamp(80px, 12vw, 112px);
   border-radius: 14px;
 }
-#about p { max-width: 65ch; }
+#about p { max-width: none; }
 .projects-heading {
   border-top: 1px solid #cbc8c2;
   margin-top: 3rem;
   padding-top: 1.4rem;
 }
 
+/* move everything up and down*/
+.layout > header {
+  margin-top: -70px;
+}
+
+/*move signature higher up (or down)*/
+header .signature {
+  transform: translateY(6px);/*negative up positive down*/
+}
+
+
 /*Section about master thesis*/
 #quantum {
   grid-template-columns: minmax(0, 1fr);
   margin-top: 2rem;
 }
-.thesis-links {
+
+
+
+/*links with distance*/
+.thesis-links,
+.project-links {
   display: flex;
-  gap: 2rem 8rem;
   flex-wrap: wrap;
   margin-top: 1rem;
 }
-.thesis-links .project-link { margin: 0; }
+
+.thesis-links {
+  gap: 2rem 8rem;
+}
+
+.project-links {
+  gap: 0.75rem 2.5rem;
+}
+
+.thesis-links .project-link,
+.project-links .project-link {
+  margin: 0;
+}
+
+
 .link-icon {
   width: 1.35em;
   height: 1.35em;
@@ -59,12 +88,23 @@
   display: block;
   width: auto;
   max-width: none;
-  height: clamp(265px, 20.25cqw, 750px);
+  height: clamp(235px, 20.25cqw, 600px);
 }
+
 @media (max-width: 600px) {
   #about { align-items: start; }
   .thesis-plots figure { padding: 4px; border-width: 2px; border-radius: 10px; }
 }
+
+/* thesis plot figure caption*/
+#quantum .thesis-plots figcaption {
+  font-size: clamp(0.5rem, 1vw, 0.9rem);
+  font-weight: 700;
+  line-height: 1.3;
+  padding: 0.5rem 0.4rem;
+  text-align: center;
+}
+
 /* PDEs on GPUs*/
 @media (min-width: 951px) {
   .layout {
@@ -187,6 +227,49 @@
   aspect-ratio: 1;
 }
 
+#NST .category,
+#quantum .category {
+  position: relative;
+  padding-right: 36%;
+}
+
+/* the Disney logo on the side*/
+/*#NST .category {
+  position: relative;
+  padding-right: 110px;
+}
+
+#NST .category img {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-40%);
+  width: 200px;
+  max-width: 35%;
+  height: 100px;
+  object-fit: contain;
+}*/
+
+/* the disney and empa logos on the right side */
+#NST .category,
+#quantum .category {
+  position: relative;
+  padding-right: 110px;
+}
+
+#NST .category img,
+#quantum .category img {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-40%);
+  width: 200px;
+  height: 100px;
+  max-width: 35%;
+  object-fit: contain;
+  object-position: right center;
+}
+
 /* allow for 2 rows of thumbnails on mobile*/
 @media (max-width: 640px) {
   #NST .smoke-choices {
@@ -194,4 +277,50 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow-x: visible;
   }
+}
+
+/*remove white padding on the videos*/
+.project figure:has(video) {
+  padding: 0;
+  overflow: hidden;
+}
+
+.project figure video {
+  display: block;
+  width: 100%;
+  border-radius: 0;
+}
+
+/* remove padding on youtube video of csp*/
+#csp .youtube-frame {
+  padding: 0;
+  overflow: hidden;
+}
+
+#csp .youtube-frame iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+
+/* distance between main column and sidebar */
+@media (min-width: 951px) {
+  .layout {
+    column-gap: 3rem;
+  }
+}
+
+/* move sidebar horizontally*/
+@media (min-width: 951px) {
+  .layout > aside {
+    transform: translateX(5rem);
+  }
+}
+
+/* h2 headings settings*/
+.project h2 {
+  font-family: "Inter", cursive;
+  font-weight: 530;
+  font-size: 1.5rem;
 }
