@@ -28,7 +28,7 @@
   <script src="navigation.js" defer></script>
 </head>
 <body>
-<img class="portfolio-cover" src="media/cover.png" alt="">
+<img class="portfolio-cover" src="media/img.png" alt="">
 <div class="layout">
   <header>
     <h1><img class="signature" src="media/signature.png" alt="Sophia Esser"></h1>
@@ -46,7 +46,9 @@
       <a href="#shells">Elastic shell growth</a>
       <a href="#WCM"> Weather and climate modelling</a>
       <a href="#PBS">Sand simulation</a>
-      <a href="#renders">Blender studies</a>
+      <a href="#renders">Render Sketchbook</a>
+      <a href="#maturarbeit">Teaching 3D Animation</a>
+
     </nav>
     <a class="external" href="https://github.com/cookiemonster0016">GitHub ↗</a>
   </aside>
@@ -261,13 +263,20 @@
       </div>
       <figure><video src="media/jojo.mp4" alt="jojo "></video></figure>
 
+      <!--end of page cats :)-->
     </section>
-
-    <!--todo make this end of the website much nicer-->
-    <footer><p>More renders and simulations to come.</p></footer>
+    <footer class="cats-footer">
+      <p>More projects to come, <br>
+        as soon as my cats release the laptop.</p>
+      <img src="media/cats.jpeg" alt="My cats chilling on my laptop">
+    </footer>
   </main>
 </div>
+<img class="footer-stripe" src="media/img.png" alt="">
 <script>
+
+
+  <!--make the smoke simulater work-->
   document.querySelector("#NST .smoke-choices").addEventListener("click", event => {
     const button = event.target.closest("button[data-video]");
     if (!button) return;

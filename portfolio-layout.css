@@ -29,12 +29,12 @@
 
 /* move everything up and down*/
 .layout > header {
-  margin-top: -70px;
+  margin-top: -23px;
 }
 
 /*move signature higher up (or down)*/
 header .signature {
-  transform: translateY(6px);/*negative up positive down*/
+  transform: translateY(10px);/*negative up positive down*/
 }
 
 
@@ -323,4 +323,33 @@ header .signature {
   font-family: "Inter", cursive;
   font-weight: 530;
   font-size: 1.5rem;
+}
+
+/*cats at the end of page*/
+.cats-footer {
+  text-align: center;
+  margin-top: 20rem;
+  color: #ff8000;
+}
+
+.cats-footer p {
+  font-weight: 700;
+}
+
+.cats-footer img {
+  display: block;
+  transform: translateY(6rem);
+  width: min(100%, 400px);
+  height: auto;
+  margin: 1rem auto 0;
+}
+
+.footer-stripe {
+  display: block;
+  transform: translateY(20rem);
+  width: 100%;
+  height: clamp(48px, 6vw, 90px);
+  margin-top: 2rem;
+  object-fit: cover;
+  object-position: center 30%;
 }
