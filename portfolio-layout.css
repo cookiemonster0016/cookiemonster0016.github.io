@@ -78,7 +78,7 @@ header .signature {
 .thesis-plots {
   container-type: inline-size;
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: start;
   overflow-x: auto;
 }
@@ -88,7 +88,7 @@ header .signature {
   display: block;
   width: auto;
   max-width: none;
-  height: clamp(235px, 20.25cqw, 600px);
+  height: clamp(233px, 20.25cqw, 580px);
 }
 
 @media (max-width: 600px) {
@@ -303,6 +303,79 @@ header .signature {
   aspect-ratio: 16 / 9;
   border: 0;
 }
+
+/* project dots*/
+main section .category::before {
+  content: "";
+  display: inline-block;
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+  border-radius: 0;
+  background: var(--project-dot, url("media/dots/dot.png")) center / contain no-repeat;
+}
+
+
+/* Choose a dot for each project. Reusing a file is fine. */
+aside nav a[href="#about"]::before {
+  height: 1.5rem;
+  background: linear-gradient(#ff8000, #ff8000) center / 3px 100% no-repeat;
+}
+#quantum, aside a[href="#quantum"]  { --project-dot: url("media/dots/dot3.png"); }
+#gpu, aside a[href="#gpu"]       { --project-dot: url("media/dots/dot2.png"); --dot-scale: 0.85;}
+#graphics, aside a[href="#graphics"]  { --project-dot: url("media/dots/dot1.png"); --dot-scale: 1.1;}
+#NST, aside a[href="#NST"]       { --project-dot: url("media/dots/dot4.png"); --dot-scale: 1.25;}
+#csp, aside a[href="#csp"]       { --project-dot: url("media/dots/dot5.png"); }
+#shells, aside a[href="#shells"]    { --project-dot: url("media/dots/dot6.png"); }
+#WCM, aside a[href="#WCM"]       { --project-dot: url("media/dots/dot2.png"); --dot-scale: 0.85;}
+#PBS, aside a[href="#PBS"]       { --project-dot: url("media/dots/dot3.png"); }
+#renders, aside a[href="#renders"]   { --project-dot: url("media/dots/dot4.png"); --dot-scale: 1.25;}
+#maturarbeit, aside a[href="#maturarbeit"]  { --project-dot: url("media/dots/dot1.png"); --dot-scale: 1.1;}
+
+/* dots on sidebar*/
+aside nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-left: 0; /* Replaces the old orange active bar */
+}
+
+aside nav a::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  background: var(--project-dot, url("media/dots/dot.png")) center / contain no-repeat;
+  opacity: 0;
+}
+
+aside nav a:hover::before,
+aside nav a:focus-visible::before,
+aside nav a[aria-current="location"]::before {
+  opacity: 1;
+}
+
+/*rule for scaling dots*/
+main section .category::before,
+aside nav a:not([href="#about"])::before {
+  transform: scale(var(--dot-scale, 1));
+}
+
+
+/*orange line for about me*/
+#about h2::before {
+  content: "";
+  display: inline-block;
+  width: 1.8rem;
+  height: 4px;
+  margin-right: 0.65rem;
+  vertical-align: middle;
+  background: #ff8000;
+  border-radius: 2px;
+}
+
 
 /* distance between main column and sidebar */
 @media (min-width: 951px) {
