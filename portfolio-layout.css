@@ -305,6 +305,7 @@ header .signature {
 }
 
 /* project dots*/
+#about h2::before,
 main section .category::before {
   content: "";
   display: inline-block;
@@ -319,20 +320,17 @@ main section .category::before {
 
 
 /* Choose a dot for each project. Reusing a file is fine. */
-aside nav a[href="#about"]::before {
-  height: 1.5rem;
-  background: linear-gradient(#ff8000, #ff8000) center / 3px 100% no-repeat;
-}
+#about, aside a[href="#about"] {--project-dot: url("media/dots/dot1.png");}
 #quantum, aside a[href="#quantum"]  { --project-dot: url("media/dots/dot3.png"); }
 #gpu, aside a[href="#gpu"]       { --project-dot: url("media/dots/dot2.png"); --dot-scale: 0.85;}
-#graphics, aside a[href="#graphics"]  { --project-dot: url("media/dots/dot1.png"); --dot-scale: 1.1;}
-#NST, aside a[href="#NST"]       { --project-dot: url("media/dots/dot4.png"); --dot-scale: 1.25;}
+#graphics, aside a[href="#graphics"]  { --project-dot: url("media/dots/dot11.png"); --dot-scale: 1.1;}
+#NST, aside a[href="#NST"]       { --project-dot: url("media/dots/dot10.png"); --dot-scale: 1.15;}
 #csp, aside a[href="#csp"]       { --project-dot: url("media/dots/dot5.png"); }
 #shells, aside a[href="#shells"]    { --project-dot: url("media/dots/dot6.png"); }
-#WCM, aside a[href="#WCM"]       { --project-dot: url("media/dots/dot2.png"); --dot-scale: 0.85;}
-#PBS, aside a[href="#PBS"]       { --project-dot: url("media/dots/dot3.png"); }
-#renders, aside a[href="#renders"]   { --project-dot: url("media/dots/dot4.png"); --dot-scale: 1.25;}
-#maturarbeit, aside a[href="#maturarbeit"]  { --project-dot: url("media/dots/dot1.png"); --dot-scale: 1.1;}
+#WCM, aside a[href="#WCM"]       { --project-dot: url("media/dots/dot8.png"); }
+#PBS, aside a[href="#PBS"]       { --project-dot: url("media/dots/dot7.png"); --dot-scale: 1.2}
+#renders, aside a[href="#renders"]   { --project-dot: url("media/dots/dot9.png"); }
+#maturarbeit, aside a[href="#maturarbeit"]  { --project-dot: url("media/dots/dot4.png"); }
 
 /* dots on sidebar*/
 aside nav a {
@@ -358,13 +356,15 @@ aside nav a[aria-current="location"]::before {
 }
 
 /*rule for scaling dots*/
+#about h2::before,
 main section .category::before,
-aside nav a:not([href="#about"])::before {
+aside nav a::before {
   transform: scale(var(--dot-scale, 1));
 }
 
 
 /*orange line for about me*/
+/*
 #about h2::before {
   content: "";
   display: inline-block;
@@ -375,6 +375,7 @@ aside nav a:not([href="#about"])::before {
   background: #ff8000;
   border-radius: 2px;
 }
+*/
 
 
 /* distance between main column and sidebar */
@@ -401,7 +402,7 @@ aside nav a:not([href="#about"])::before {
 /*cats at the end of page*/
 .cats-footer {
   text-align: center;
-  margin-top: 20rem;
+  margin-top: 10rem;
   color: #ff8000;
 }
 
@@ -419,7 +420,7 @@ aside nav a:not([href="#about"])::before {
 
 .footer-stripe {
   display: block;
-  transform: translateY(20rem);
+  transform: translateY(10rem);
   width: 100%;
   height: clamp(48px, 6vw, 90px);
   margin-top: 2rem;
